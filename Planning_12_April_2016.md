@@ -15,6 +15,6 @@ Move away from the custom PHP scripts using Mapscript to parse and return custom
  A. Update back end libraries to branches which are under active development (e.g. OpenLayers 3).
  B. GeoMoose's code code should be installable using bower and/or npm. 
 
-### 5. The core should support mobile.
+### 5. The core is mobile friendly.
 Any library chosen for 3.0 must support mobile browsers.
 
