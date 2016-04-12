@@ -18,3 +18,9 @@ Move away from the custom PHP scripts using Mapscript to parse and return custom
 ### 5. The core is mobile friendly.
 Any library chosen for 3.0 must support mobile browsers.
 
+
+## User Story
+This is not an exclusive or exhaustive list of the classes of users that GeoMoose is intended to target.  These are ideas to keep in mind when discussing and making decisions concerning the direction and implementation of GeoMoose.
+
+* Many users may not be able to exercise tools like `bower`.  `.zip\.tar.gz` deliverables will still be required into the future.
+* GeoMoose does not assume the responsibility for the configuration of basic services.  GeoMoose will provide an example of how to configure MapServer with the data provided for the demo.
