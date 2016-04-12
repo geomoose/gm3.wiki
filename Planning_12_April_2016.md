@@ -12,8 +12,8 @@ In GeoMoose versions before 3.0, there were many files in many locations that de
 Move away from the custom PHP scripts using Mapscript to parse and return custom HTML/XML.  Instead use WMS and WFS to their fuller potential.
 
 ### 4. Bring the Javascript side of the project up to contemporary Javascript standards.
- A. Update back end libraries to branches which are under active development (e.g. OpenLayers 3).
- B. GeoMoose's code code should be installable using bower and/or npm. 
+1. Update back end libraries to branches which are under active development (e.g. OpenLayers 3).
+2. GeoMoose's code code should be installable using bower and/or npm. 
 
 ### 5. The core is mobile friendly.
 Any library chosen for 3.0 must support mobile browsers.
