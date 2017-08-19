@@ -1,0 +1,22 @@
+## 3.1.0
+
+**Target Release**: December 2017
+
+* Settle on a logging framework.
+* Fix some interaction rough spots:
+  * Upload dialog does not report failures or feature counts.
+  * Make buttons/styles more touch friendly in desktop application
+* Select, identify, filter on `type=geojson` map sources.
+* Review Actions vs Services - Is there a cleaner workflow?
+* Editing via WFS-T. 
+  * Requires the ability to define schemas for features.
+  * Would be nice to "replay" edits when the server cannot be reached.
+* Better ES6 interoperability - Add the ability to "import GmApplication" into a React project.
+* Ability to use MVT and a Style URL to render a basemap layer.
+
+## 3.0.1
+
+**Target Release**: Immediate
+
+* Bug Fixes as available.
+
