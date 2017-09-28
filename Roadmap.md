@@ -14,6 +14,7 @@
   * We could provide an "advanced" (or desktop-like) editing environment.  See for example, [ole2](https://github.com/geops/ole2) and [blog post](http://geops.de/blog/104-cad-feature-construction-openlayers-editor?language=en)
 * Better ES6 interoperability - Add the ability to "import GmApplication" into a React project.
 * Ability to use MVT and a Style URL to render a basemap layer.
+* Fine tuning some interface aspects.  Matching highlight in the table and on the map (and maybe the sidebar) could be slick.  Click vs hover might be nice too.  
 
 ## 3.0.1
 
