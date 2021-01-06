@@ -81,7 +81,7 @@ See https://docs.geoserver.org/latest/en/user/production/container.html#enable-c
 The Mapbook includes a fragment which supports the above configuration of GeoServer. Here is that fragment:
 ```
    <map-source name="geoserver-wfs" type="wfs" >
-        <url>/geoserver/wfs</url>
+        <url>http://localhost:8080/geoserver/wfs</url>
         <param name="typename" value="Geomoose:census_cities" />
         <config name="geometry-name" value="wkb_geometry" />
         <config name="namespace-uri" value="http://geomoose.demo" />
