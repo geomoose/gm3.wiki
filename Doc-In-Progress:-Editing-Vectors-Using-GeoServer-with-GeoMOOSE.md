@@ -77,7 +77,7 @@ section click "Compute from data" link then the "Compute from native bounds" lin
 ### Configure GeoServer to allow CORS
 See https://docs.geoserver.org/latest/en/user/production/container.html#enable-cors
 
-## Mapbook Setup
+## GeoMOOSE Mapbook Setup
 The Mapbook includes a fragment which supports the above configuration of GeoServer. Here is that fragment:
 ```
    <map-source name="geoserver-wfs" type="wfs" >
