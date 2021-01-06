@@ -80,43 +80,70 @@ See https://docs.geoserver.org/latest/en/user/production/container.html#enable-c
 ## Mapbook Setup
 The Mapbook includes a fragment which supports the above configuration of GeoServer. Here is that fragment:
 ```
-    <map-source name="census_cities-wms" type="wms">
-        <url>/geoserver/GeoMOOSE_Testing/wms?</url>
-        <layer name="GeoMOOSE_Testing:census_cities" query-as="census_cities-wfs/census_cities" status="on">
+   <map-source name="geoserver-wfs" type="wfs" >
+        <url>/geoserver/wfs</url>
+        <param name="typename" value="Geomoose:census_cities" />
+        <config name="geometry-name" value="wkb_geometry" />
+        <config name="namespace-uri" value="http://geomoose.demo" />
+        <!-- specifying by URN will ensure that axis-order is correct -->
+        <config name="srs" value="urn:ogc:def:crs:EPSG::4326" />
+        <!-- specify the ID column -->
+        <config name="id-property" value="ogc_fid" />
+
+        <layer name="census_cities">
+            <style><![CDATA[
+            {
+                "line-color" : "#998ec3",
+                "line-width" : 4,
+                "fill-color" : "#998ec3",
+                "fill-opacity" : 0.1
+            }
+            ]]></style>
+
+            <template name="identify"><![CDATA[
+                <div>
+                    <div class="item">
+                        <label>{{ properties.name }}</label>
+                    </div>
+                    <div class="item">
+                        ID: {{properties.geoid}}
+                    </div>
+                </div>
+            ]]></template>
         </layer>
-        <param name="INFO_FORMAT" value ="text/html" />
+    </map-source>
+
+    <map-source
+        name="geoserver"
+        type="wms"
+    >
+        <url>http://localhost:8080/geoserver/wms?</url>
+
+        <layer
+            name="census_cities"
+            query-as="geoserver-wfs/census_cities"
+        />
+        <layer name="census_landmarks" />
+        <layer name="census_roads" />
+
         <param name="FORMAT" value="image/png"/>
         <param name="TRANSPARENT" value="TRUE"/>
-    </map-source>
-    
-    <map-source name="census_cities-wfs" type="wfs" status="on">
-        <url>/geoserver/GeoMOOSE_Testing/ows</url>
-        <param  name="typename" value="GeoMOOSE_Testing:census_cities"/>
-        <config name="geometry-name" value="wkb_geometry"/>
-        <layer  name="census_cities" status="off" >
-            <template name="identify" auto="true" />
-            <template name="select"   auto="true" />
-        </layer>
-        <properties>
-            <property name="name" label="Name" type="string" default="" />            
-            <property name="namelsad" label="Name (full)" type="string" default="" />
-            <property name="aland" label="Area (land)" type="number" default="" />            
-            <property name="awater" label="Area (water)" type="number" default="" />            
-        </properties>        
     </map-source>
 ...
     <catalog>
 	
-        <layer title="Places" src="census_cities-wms/GeoMOOSE_Testing:census_cities"
-           draw-polygon="true"
-           draw-modify="true" 
-           draw-remove="true" 
-           draw-edit="true" 			
-		/>
+            <group title="Census Layers" expand="true">
+                <layer
+                    title="Census cities"
+                    src="geoserver/census_cities"
+                    draw-modify="true"
+                    draw-polygon="true"
+                />
+            </group>
 
     </catalog>
 
 ```
- Once you uncomment the above fragment ans save the mapbook.xml, refresh your browser to reload the mapbook.  
- You will now be able to edit the Places boundaries and attributes, and save them to the server using the 
- edit tools on the Places layer in the Catalog.
+ Once you uncomment the above fragment and save the mapbook.xml, refresh your browser to reload the mapbook.  
+ You will now be able to edit the Census cities boundaries and attributes, and save them to the server using the 
+ edit tools.
