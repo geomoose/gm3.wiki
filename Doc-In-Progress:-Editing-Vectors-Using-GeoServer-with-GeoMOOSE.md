@@ -34,7 +34,7 @@ The commands for the other two point and line shapefiles would be:
 ## Install and Configure GeoServer
 The following instructions are for GeoServer 2.17.2.  The best documentation on setting up GeoServer comes 
 from [GeoServer](http://docs.geoserver.org/stable/en/user/) itself. Install and startup a GeoServer instance by
-executing Geoserver\bin\startup.sh/  If you've installed GeoServer on Windows, start GeoServer by executing 
+executing `Geoserver\bin\startup.sh.`  If you've installed GeoServer on Windows, start GeoServer by executing 
 `C:\Program Files\GeoServer\bin\startup.bat`.  Make sure you run startup.bat as **Administrator**.
 
 Now open a browser and go to 
