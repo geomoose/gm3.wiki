@@ -34,7 +34,10 @@ The commands for the other two point and line shapefiles would be:
 ## Install and Configure GeoServer
 The following instructions are for GeoServer 2.17.2.  The best documentation on setting up GeoServer comes 
 from [GeoServer](http://docs.geoserver.org/stable/en/user/) itself. Install and startup a GeoServer instance by
-executing Geoserver\bin\startup.sh (or if on Windows, startup.bat).  Open a browser and go to 
+executing Geoserver\bin\startup.sh/  If you've installed GeoServer on Windows, start GeoServer by executing 
+`C:\Program Files\GeoServer\bin\startup.bat`.  Make sure you run startup.bat as **Administrator**.
+
+Now open a browser and go to 
 http://localhost:8080/geoserver/web/. Login by using the default credentials: username  `admin`, password `geoserver`
 
 ### Create a `Geomoose` Workspace
