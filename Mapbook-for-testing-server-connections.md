@@ -1,4 +1,4 @@
-
+Added geojson points and lines
 
 ```
 <?xml version="1.0"?>
@@ -39,8 +39,47 @@
     </map-source>
 
     <!-- - - - - - - -  TYPE = "geojson"   - - - - - - - - - - -->
-    <map-source name="geojson-polygons"       type="geojson" title="GeoJSON Polygons" minresolution="100" maxresolution="5000">
-        <url>./places.geojson</url>
+    <map-source name="geojson-points"         type="geojson" >
+        <url>./census_landmarks.geojson</url>
+        <layer name="default" selectable="true">
+            <style><![CDATA[
+            {
+                "circle-radius": 5,
+                "circle-color": "yellow",
+                "circle-opacity": 0.60,
+                "circle-stroke-color": "Black",
+                "circle-stroke-width": 2,
+                "fill-opacity": 0.60,
+                "line-width": 1,
+                "line-opacity": 0.80,
+                "text-field": ["format",
+                    ["slice", ["get", "Point_Designation"], 5 ],
+                    "-",
+                    ["slice", ["get", "Point_Designation"],0, 5 ]
+                ],
+                "text-offset": [0,-1.5],
+                "text-color": "#000000"
+            }
+            ]]></style>
+            <template name="identify" auto="true" />
+            <template name="select"   auto="true" />
+        </layer>
+    </map-source>
+    <map-source name="geojson-lines"          type="geojson">
+        <url>./census_roads.geojson</url>
+        <layer name="default" selectable="true">
+            <style><![CDATA[
+            {
+                "line-color" : "black",
+                "line-width" : 2
+            }
+            ]]></style>
+            <template name="identify" auto="true" />
+            <template name="select"   auto="true" />
+        </layer>
+    </map-source>
+    <map-source name="geojson-polygons"       type="geojson">
+        <url>./census_cities.geojson</url>
         <layer name="default" selectable="true">
             <style><![CDATA[
             {
@@ -771,7 +810,9 @@
                        draw-modify="true" draw-remove="true" draw-edit="true" />
             </group>
             <group title="GeoJSON"           expand="false">
-                <layer src="geojson-polygons/default"  zoomto="true"  />
+                <layer title="GeoJSON Points"   src="geojson-points/default"   zoomto="true"  />
+                <layer title="GeoJSON Lines"    src="geojson-lines/default"    zoomto="true"  />
+                <layer title="GeoJSON Polygons" src="geojson-polygons/default" zoomto="true"  />
             </group>
             <group title="WFS"               expand="false">
                 <layer title="WFS Polygons" src="wfs-polygons/default" zoomto="true" />
